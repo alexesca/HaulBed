@@ -38,7 +38,7 @@ gem "image_processing", "~> 1.2"
 
 # Auth0 for authentication
 gem "omniauth-auth0", "~> 3.1"
-gem "omniauth-rails_csrf_protection", "~> 1.0"
+gem "omniauth-rails_csrf_protection", "~> 2.0"
 
 # Geocoding for addresses
 gem "geocoder", "~> 1.8"
