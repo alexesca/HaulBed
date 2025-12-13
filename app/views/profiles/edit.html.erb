@@ -1,0 +1,87 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Complete Your Profile</h1>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "space-y-6" do |f| %>
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">Basic Information</h2>
+
+      <div class="space-y-4">
+        <div>
+          <%= f.label :name, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+        </div>
+
+        <div>
+          <%= f.label :phone, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_field :phone, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+        </div>
+
+        <div>
+          <%= f.label :role, "I am a:", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.select :role, User.roles.keys.map { |r| [r.titleize, r] }, {}, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded-lg p-6" data-controller="driver-profile">
+      <h2 class="text-xl font-semibold mb-4">Driver Information (Optional)</h2>
+      <p class="text-sm text-gray-600 mb-4">Complete this section if you have a truck or trailer</p>
+
+      <%= f.fields_for :driver_profile, @driver_profile do |dp| %>
+        <div class="space-y-4">
+          <div>
+            <%= dp.label :vehicle_type, class: "block text-sm font-medium text-gray-700" %>
+            <%= dp.text_field :vehicle_type, placeholder: "e.g., Pickup Truck, Truck with Trailer", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <%= dp.label :bed_length, "Bed Length (ft)", class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :bed_length, step: 0.1, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+
+            <div>
+              <%= dp.label :bed_width, "Bed Width (ft)", class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :bed_width, step: 0.1, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <%= dp.label :max_weight_lbs, "Max Weight (lbs)", class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :max_weight_lbs, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+
+            <div>
+              <%= dp.label :rate_per_mile, "Rate per Mile ($)", class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :rate_per_mile, step: 0.01, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <%= dp.label :latitude, class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :latitude, step: 0.000001, placeholder: "37.7749", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+
+            <div>
+              <%= dp.label :longitude, class: "block text-sm font-medium text-gray-700" %>
+              <%= dp.number_field :longitude, step: 0.000001, placeholder: "-122.4194", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+          </div>
+
+          <div>
+            <%= dp.label :available, class: "flex items-center" do %>
+              <%= dp.check_box :available, class: "rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 mr-2" %>
+              <span class="text-sm font-medium text-gray-700">Available for jobs</span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex justify-end">
+      <%= f.submit "Save Profile", class: "bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 font-medium" %>
+    </div>
+  <% end %>
+</div>

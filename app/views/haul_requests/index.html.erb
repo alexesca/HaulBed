@@ -1,0 +1,42 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">My Haul Requests</h1>
+    <%= link_to "Create New Haul", new_haul_request_path, class: "bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700" %>
+  </div>
+
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <% if @haul_requests.any? %>
+      <ul class="divide-y divide-gray-200">
+        <% @haul_requests.each do |request| %>
+          <li class="p-6 hover:bg-gray-50">
+            <%= link_to haul_request_path(request), class: "block" do %>
+              <div class="flex justify-between">
+                <div class="flex-1">
+                  <div class="flex items-center mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900 mr-3"><%= request.pickup_address %> → <%= request.dropoff_address %></h3>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= request.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : request.status == 'accepted' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+                      <%= request.status.titleize %>
+                    </span>
+                  </div>
+                  <p class="text-gray-600 mb-2"><%= request.load_description.truncate(150) %></p>
+                  <div class="flex items-center text-sm text-gray-500 space-x-4">
+                    <span><%= request.preferred_pickup_time.strftime("%B %d, %Y at %I:%M %p") %></span>
+                    <% if request.distance_miles %>
+                      <span><%= request.distance_miles %> miles</span>
+                    <% end %>
+                    <span><%= request.estimated_weight %> lbs</span>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="p-8 text-center text-gray-600">
+        <p class="mb-4">You haven't created any haul requests yet.</p>
+        <%= link_to "Create your first haul request", new_haul_request_path, class: "text-indigo-600 hover:text-indigo-800 font-medium" %>
+      </div>
+    <% end %>
+  </div>
+</div>

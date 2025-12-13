@@ -1,0 +1,103 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Dashboard</h1>
+
+  <% if @user.rider? || @user.both? %>
+    <div class="mb-8">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-semibold">My Haul Requests</h2>
+        <%= link_to "Create New Haul", new_haul_request_path, class: "bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700" %>
+      </div>
+
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <% if @my_haul_requests.any? %>
+          <ul class="divide-y divide-gray-200">
+            <% @my_haul_requests.each do |request| %>
+              <li class="p-4 hover:bg-gray-50">
+                <%= link_to haul_request_path(request), class: "block" do %>
+                  <div class="flex justify-between">
+                    <div>
+                      <p class="font-semibold"><%= request.pickup_address %> → <%= request.dropoff_address %></p>
+                      <p class="text-sm text-gray-600"><%= request.load_description.truncate(100) %></p>
+                      <p class="text-xs text-gray-500 mt-1"><%= request.preferred_pickup_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+                    </div>
+                    <div class="text-right">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= request.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : request.status == 'accepted' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+                        <%= request.status.titleize %>
+                      </span>
+                      <% if request.distance_miles %>
+                        <p class="text-sm text-gray-600 mt-1"><%= request.distance_miles %> miles</p>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="p-4 text-gray-600">No haul requests yet. Create one to get started!</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @user.driver? || @user.both? %>
+    <div class="mb-8">
+      <h2 class="text-2xl font-semibold mb-4">Incoming Job Requests</h2>
+
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <% if @incoming_requests.any? %>
+          <ul class="divide-y divide-gray-200">
+            <% @incoming_requests.each do |request| %>
+              <li class="p-4">
+                <div class="flex justify-between items-start">
+                  <div class="flex-1">
+                    <p class="font-semibold"><%= request.pickup_address %> → <%= request.dropoff_address %></p>
+                    <p class="text-sm text-gray-600"><%= request.load_description %></p>
+                    <p class="text-xs text-gray-500 mt-1">Pickup: <%= request.preferred_pickup_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+                    <% if request.distance_miles %>
+                      <p class="text-xs text-gray-500">Distance: <%= request.distance_miles %> miles</p>
+                    <% end %>
+                  </div>
+                  <div class="flex space-x-2 ml-4">
+                    <%= button_to "Accept", accept_haul_request_path(request), method: :patch, class: "bg-green-600 text-white px-3 py-1 rounded-md text-sm hover:bg-green-700" %>
+                    <%= button_to "Decline", decline_haul_request_path(request), method: :patch, class: "bg-red-600 text-white px-3 py-1 rounded-md text-sm hover:bg-red-700" %>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="p-4 text-gray-600">No incoming job requests at the moment.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-semibold mb-4">My Accepted Jobs</h2>
+
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <% if @accepted_jobs.any? %>
+          <ul class="divide-y divide-gray-200">
+            <% @accepted_jobs.each do |job| %>
+              <li class="p-4">
+                <div class="flex justify-between items-start">
+                  <div class="flex-1">
+                    <p class="font-semibold"><%= job.pickup_address %> → <%= job.dropoff_address %></p>
+                    <p class="text-sm text-gray-600"><%= job.load_description %></p>
+                    <p class="text-xs text-gray-500 mt-1">Pickup: <%= job.preferred_pickup_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+                    <p class="text-xs text-gray-500">Rider: <%= job.rider.name %> - <%= job.rider.phone %></p>
+                  </div>
+                  <div>
+                    <%= button_to "Mark Complete", complete_haul_request_path(job), method: :patch, class: "bg-indigo-600 text-white px-3 py-1 rounded-md text-sm hover:bg-indigo-700" %>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="p-4 text-gray-600">No accepted jobs yet.</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

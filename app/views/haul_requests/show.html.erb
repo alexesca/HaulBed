@@ -1,0 +1,68 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="mb-6">
+    <%= link_to "← Back", dashboard_path, class: "text-indigo-600 hover:text-indigo-800" %>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-start mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Haul Request</h1>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium <%= @haul_request.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : @haul_request.status == 'accepted' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+          <%= @haul_request.status.titleize %>
+        </span>
+      </div>
+      <% if @haul_request.rider == current_user %>
+        <%= button_to "Cancel Request", cancel_haul_request_path(@haul_request), method: :patch, class: "bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 text-sm", data: { confirm: "Are you sure?" } %>
+      <% end %>
+    </div>
+
+    <div class="space-y-6">
+      <div class="border-b pb-4">
+        <h2 class="text-xl font-semibold mb-3">Route</h2>
+        <p class="text-gray-900 mb-1"><strong>Pickup:</strong> <%= @haul_request.pickup_address %></p>
+        <p class="text-gray-900 mb-1"><strong>Dropoff:</strong> <%= @haul_request.dropoff_address %></p>
+        <% if @haul_request.distance_miles %>
+          <p class="text-gray-600 text-sm">Distance: <%= @haul_request.distance_miles %> miles</p>
+        <% end %>
+      </div>
+
+      <div class="border-b pb-4">
+        <h2 class="text-xl font-semibold mb-3">Load Details</h2>
+        <p class="text-gray-900 mb-2"><%= @haul_request.load_description %></p>
+        <p class="text-gray-600 text-sm">Estimated Weight: <%= @haul_request.estimated_weight %> lbs</p>
+        <p class="text-gray-600 text-sm">Preferred Pickup: <%= @haul_request.preferred_pickup_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+      </div>
+
+      <% if @haul_request.load_photos.any? %>
+        <div class="border-b pb-4">
+          <h2 class="text-xl font-semibold mb-3">Photos</h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <% @haul_request.load_photos.each do |photo| %>
+              <%= image_tag photo, class: "rounded-lg object-cover h-48 w-full" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @haul_request.rider %>
+        <div class="border-b pb-4">
+          <h2 class="text-xl font-semibold mb-3">Rider Information</h2>
+          <p class="text-gray-900"><%= @haul_request.rider.name %></p>
+          <% if @haul_request.driver == current_user %>
+            <p class="text-gray-600">Phone: <%= @haul_request.rider.phone %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if @haul_request.driver %>
+        <div>
+          <h2 class="text-xl font-semibold mb-3">Driver Information</h2>
+          <p class="text-gray-900"><%= @haul_request.driver.name %></p>
+          <% if @haul_request.rider == current_user %>
+            <p class="text-gray-600">Phone: <%= @haul_request.driver.phone %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

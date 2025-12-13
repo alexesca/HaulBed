@@ -1,0 +1,21 @@
+<nav class="bg-white shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex">
+        <div class="flex-shrink-0 flex items-center">
+          <%= link_to "HaulBed", dashboard_path, class: "text-2xl font-bold text-indigo-600" %>
+        </div>
+        <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+          <%= link_to "Dashboard", dashboard_path, class: "border-transparent text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" %>
+          <%= link_to "New Haul", new_haul_request_path, class: "border-transparent text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" %>
+          <%= link_to "My Hauls", haul_requests_path, class: "border-transparent text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" %>
+        </div>
+      </div>
+      <div class="flex items-center">
+        <span class="text-gray-700 mr-4"><%= current_user.name %></span>
+        <%= link_to "Profile", edit_profile_path, class: "text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium" %>
+        <%= button_to "Logout", logout_path, method: :delete, class: "text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium" %>
+      </div>
+    </div>
+  </div>
+</nav>
