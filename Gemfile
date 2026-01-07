@@ -44,7 +44,7 @@ gem "omniauth-rails_csrf_protection", "~> 1.0"
 gem "geocoder", "~> 1.8"
 
 # AWS SDK for S3 storage
-gem "aws-sdk-s3", "~> 1.0", require: false
+gem "aws-sdk-s3", "~> 1.210", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
